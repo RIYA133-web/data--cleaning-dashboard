@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if dataset %}
+    <h2>{{ dataset.filename }}</h2>
+    <p class="text-muted">Uploaded on: {{ dataset.upload_date }}</p>
+
+    <table class="table table-bordered table-striped w-50">
+        <tr>
+            <th>Metric</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Total Rows (after cleaning)</td>
+            <td>{{ dataset.total_rows }}</td>
+        </tr>
+        <tr>
+            <td>Total Columns</td>
+            <td>{{ dataset.total_columns }}</td>
+        </tr>
+        <tr>
+            <td>Missing Values (before)</td>
+            <td>{{ dataset.missing_values_before }}</td>
+        </tr>
+        <tr>
+            <td>Missing Values (after)</td>
+            <td>{{ dataset.missing_values_after }}</td>
+        </tr>
+        <tr>
+            <td>Duplicates Removed</td>
+            <td>{{ dataset.duplicates_removed }}</td>
+        </tr>
+    </table>
+
+    <h3 class="mt-4">Cleaned Data Preview (first 10 rows)</h3>
+    <div class="table-responsive">
+        {% if preview %}
+            {{ preview | safe }}
+        {% endif %}
+    </div>
+
+    <h3 class="mt-4">Visualizations</h3>
+    {% for graph in graphs %}
+        <div class="mb-4">{{ graph | safe }}</div>
+    {% endfor %}
+
+{% else %}
+    <p>No dataset uploaded yet. <a href="/upload-form">Upload one</a></p>
+{% endif %}
+
+{% endblock %}

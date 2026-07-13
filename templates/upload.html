@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Upload Your CSV File</h1>
+<form method="POST" action="/upload" enctype="multipart/form-data" class="mt-3">
+    <input type="file" name="csv_file" accept=".csv" class="form-control mb-2">
+    <button type="submit" class="btn btn-primary">Upload & Clean</button>
+</form>
+{% endblock %}

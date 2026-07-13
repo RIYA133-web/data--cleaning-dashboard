@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Upload History</h1>
+
+<table class="table table-bordered table-hover mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>Filename</th>
+            <th>Upload Date</th>
+            <th>Rows</th>
+            <th>Duplicates Removed</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for dataset in datasets %}
+        <tr>
+            <td>{{ dataset.filename }}</td>
+            <td>{{ dataset.upload_date }}</td>
+            <td>{{ dataset.total_rows }}</td>
+            <td>{{ dataset.duplicates_removed }}</td>
+            <td>
+                <a href="/dashboard/{{ dataset.id }}" class="btn btn-sm btn-primary">View</a>
+                <a href="/delete/{{ dataset.id }}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
