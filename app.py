@@ -51,8 +51,7 @@ class Dataset(db.Model):
 
 @app.route('/')
 def home():
-    return "Data Dashboard app is running!"
-
+    return redirect('/upload-form')
 
 @app.route('/upload-form')
 def upload_form():
